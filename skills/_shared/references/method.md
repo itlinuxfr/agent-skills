@@ -47,8 +47,11 @@ The chart must be in a git repository. If it is not, say so and offer `git init`
 
 - Work on a dedicated branch, never on the default branch. Suggest a name
   (`chart/<chart>-compliance`) and wait for approval before creating it.
-- Once the branch is approved: **one commit per rule fixed**, message
-  `<chart>: <rule ID> <what changes>`.
+- Once the branch is approved: **one commit per rule fixed**, using
+  Conventional Commits (`<type>(<chart>): <what changes>`, e.g. `fix`,
+  `refactor`, `docs`, `test`, `chore`), or the repository's existing commit
+  convention. Never put internal rule IDs (`TPL-06`, `VAL-05`…) in commit
+  messages: keep them in the conversation and the pull request report.
 - Undoing a fix = `git revert` or `git restore` of that fix alone.
 
 ## Render scenarios

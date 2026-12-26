@@ -97,7 +97,8 @@ Never modify a test for the sole purpose of making it pass.
 - Tests do not change the rendered output: class A, patch version (REL-01).
 - An entry in `CHANGELOG.md` under `[Unreleased]`, in the Keep a Changelog format
   (REL-02).
-- On the approved working branch: one commit `<chart>: tests <what is covered>`.
+- On the approved working branch: one commit `test(<chart>): <what is covered>`
+  (or the repository's convention).
 - Summarise: what is covered, what is not and why, chart defects revealed by the
   tests.
 

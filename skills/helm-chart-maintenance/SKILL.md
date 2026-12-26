@@ -65,7 +65,8 @@ For each finding:
 | Class B and a diff different from the announcement | Undo, explain the gap between expected and obtained, stop. |
 | Diff matches the announcement | Commit, then next finding. |
 
-6. **Commit**: `<chart>: <ID> <what changes>`, one finding per commit.
+6. **Commit**: Conventional Commits (`<type>(<chart>): <what changes>`, or the
+   repository's convention), one finding per commit, without internal rule IDs.
 
 Paste the commands and their output in your reply. "The diff is empty" without the
 command is worth nothing.

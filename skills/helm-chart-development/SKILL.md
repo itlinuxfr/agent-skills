@@ -131,7 +131,8 @@ afterwards finds nothing.
 - `CHANGELOG.md` in the Keep a Changelog format (REL-02): an empty
   `## [Unreleased]`, then `## [0.1.0] - <date>` with `### Added` and
   `- Initial release.`
-- On the approved working branch: one commit `<chart>: initial release 0.1.0`.
+- On the approved working branch: one commit `feat(<chart>): initial release 0.1.0`
+  (or the repository's convention).
 - Summarise: resources produced, values keys exposed, points not verified, and
   what remains to be done on the Argo CD side (Application, values files).
 - No push and no pull request without a request.

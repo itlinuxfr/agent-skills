@@ -95,7 +95,7 @@ The format is [Keep a Changelog](https://keepachangelog.com):
 ```
 
 - Write for whoever deploys the chart: what changes for them and what they must
-  do. No rule ID: it goes in the commit message.
+  do. Never put internal rule IDs in the changelog or commit messages.
 - Sections, in this order when present: `Added`, `Changed`, `Deprecated`,
   `Removed`, `Fixed`, `Security`.
 - A change with no effect on the rendered output (class A) gets an entry only if

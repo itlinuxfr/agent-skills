@@ -143,8 +143,8 @@ Paste the commands and the diff in your reply.
   (REL-01).
 - A changelog entry under `[Unreleased]` if the README gained information a user
   needs (REL-02).
-- On the approved working branch: one commit `<chart>: STR-06 <what changes>`,
-  containing the template, the values comments, the generated README and
-  `.helmignore`.
+- On the approved working branch: one commit `docs(<chart>): <what changes>`
+  (or the repository's convention), containing the template, the values
+  comments, the generated README and `.helmignore`.
 - Summarise: what is generated, what stays hand-written and where to edit it, what
   could not be documented for lack of a source.
