@@ -69,6 +69,12 @@ Get-ChildItem -Path $SkillsDir -Directory | ForEach-Object {
     } elseif ($fmDesc.Trim().Length -gt 1024) {
         Add-ValidationError "${name}/SKILL.md: description exceeds 1024 characters ($($fmDesc.Trim().Length))"
     }
+
+    foreach ($fmLine in $fmLines) {
+        if ($fmLine -match '^[a-zA-Z0-9_-]+:\s+([^"''>|].*:\s+.*)$') {
+            Add-ValidationError "${name}/SKILL.md: unquoted ': ' in YAML frontmatter value ($fmLine)"
+        }
+    }
 }
 
 # 3. Validate relative Markdown links inside skills/

@@ -46,6 +46,10 @@ for dir in "$SKILLS_DIR"/*; do
     fail "$name/SKILL.md: description exceeds 1024 characters (${#fm_desc})"
   fi
 
+  if awk '/^---$/{c++; next} c==1 && /^[a-zA-Z0-9_-]+:[[:space:]]+[^"'\''>|].*:[[:space:]]/{print; found=1} END{exit !found}' "$skill_file" >/dev/null 2>&1; then
+    fail "$name/SKILL.md: unquoted ': ' inside YAML frontmatter value"
+  fi
+
   lines="$(wc -l < "$skill_file" | tr -d ' ')"
   if [ "$lines" -gt 500 ]; then
     fail "$name/SKILL.md: exceeds 500 lines ($lines)"
