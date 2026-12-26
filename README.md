@@ -1,135 +1,172 @@
-# Helm Skills Collection
+# agent-skills
 
-Five skills for AI coding assistants to audit, fix, create and test Helm charts
-the same way everywhere, against a written standard. Designed for charts deployed
-by Argo CD on OpenShift: operator resources (CRDs) as well as application charts.
+A lightweight, audited, versioned collection of AI agent skills in the standard
+`SKILL.md` format — "dotfiles for AI agents", portable across:
 
-| Skill | Use | Modifies the chart? |
-|---|---|---|
-| `helm-chart-review` | Audit a chart and list its findings against the standard | No |
-| `helm-chart-maintenance` | Fix an existing chart, one finding per commit | Yes |
-| `helm-chart-development` | Create a chart that is compliant from version 0.1.0 | Creates the chart |
-| `helm-chart-testing` | Write and repair `helm unittest` tests | `tests/` only |
-| `helm-chart-docs` | Generate or update the README with `helm-docs`, keeping the chart's own layout | README, its template, values comments |
+- **Claude Code**
+- **Antigravity CLI (`agy`)**
+- **GitHub Copilot**
 
-## Principles
+No company-specific or sensitive data is stored in this repository. Project-level
+context belongs in each target repository's `CLAUDE.md`, `AGENTS.md`, or
+`.github/copilot-instructions.md`.
 
-- **A single standard**, `_shared/references/standard.md`: numbered rules
-  (`TPL-02`, `CRD-07`…). Every finding and every fix refers to it.
-- **No tracking files.** The skills only write files that belong to Helm, inside
-  the chart. The audit report is in the conversation, work in progress is on a git
-  branch, exceptions are in the chart's `README.md` ("Accepted deviations").
-- **A render diff for every fix**: `helm template` before and after, compared. A
-  renamed or deleted resource stops everything. This check replaces neither the
-  pull request review nor a test on a cluster.
+## Skills Inventory & Upstream Sources
 
-Each fix carries a risk class:
+| Skill | Domain | Purpose | Upstream Source | Upstream Path | Commit / Date | License |
+|---|---|---|---|---|---|---|
+| `helm-chart-review` | Helm | Audit a chart against the standard (read-only) | [foxj77/claude-code-skills](https://github.com/foxj77/claude-code-skills) (adapted) | `helm-chart-review/` | Adapted (OpenShift + Argo CD) | MIT |
+| `helm-chart-maintenance` | Helm | Fix an existing chart, one finding per commit, with render diff | [foxj77/claude-code-skills](https://github.com/foxj77/claude-code-skills) (adapted) | `helm-chart-maintenance/` | Adapted (OpenShift + Argo CD) | MIT |
+| `helm-chart-development` | Helm | Create a compliant chart from version 0.1.0 | [foxj77/claude-code-skills](https://github.com/foxj77/claude-code-skills) (adapted) | `helm-chart-development/` | Adapted (OpenShift + Argo CD) | MIT |
+| `helm-chart-testing` | Helm | Write and repair `helm unittest` tests (`tests/` only) | [foxj77/claude-code-skills](https://github.com/foxj77/claude-code-skills) (adapted) | `helm-chart-testing/` | Adapted (OpenShift + Argo CD) | MIT |
+| `helm-chart-docs` | Helm | Generate or update `README.md` with `helm-docs` | Original | — | — | — |
+| `k8s-manifest-generator` | Kubernetes | Create production-ready K8s manifests (Deployments, Services, ConfigMaps, Secrets) | [wshobson/agents](https://github.com/wshobson/agents) | `plugins/kubernetes-operations/skills/k8s-manifest-generator` | `0f73766` (synced 2026-12-26) | MIT |
+| `k8s-security-policies` | Security | Implement NetworkPolicies, Pod Security Standards, RBAC, and OPA Gatekeeper | [wshobson/agents](https://github.com/wshobson/agents) (adapted for OpenShift) | `plugins/kubernetes-operations/skills/k8s-security-policies` | `a699526` (synced 2026-12-26) | MIT |
+| `gitops-workflow` | GitOps | Implement GitOps workflows with Argo CD, Flux, Rollouts, and External Secrets | [wshobson/agents](https://github.com/wshobson/agents) | `plugins/kubernetes-operations/skills/gitops-workflow` | `46891e7` (synced 2026-12-26) | MIT |
 
-| Class | Meaning | Who decides |
-|---|---|---|
-| A | The rendered output does not change | The assistant |
-| B | Rendered content changes, resource identity does not | The assistant, with the diff shown, reviewed in the pull request |
-| C | Touches values keys or the identity of a resource | You, explicitly |
-
-The assistant replies in your language; what it writes into a chart follows the
-language that chart already uses.
+> Every newly imported or synced external skill must record its exact upstream
+> repository URL, skill path, commit SHA, and sync date in the table above.
 
 ## Installation
 
-Copy the content of your assistant's directory to the root of your charts
-repository.
+All skills live in a single tool-agnostic directory (`skills/`) using standard
+relative links. Install them via symlinks (Linux/macOS/WSL) or directory
+junctions (Windows) so updates are pulled in one `git pull`.
 
-| Assistant | Source | Destination |
+### Global installation
+
+| Target flag | Destination | Used by |
 |---|---|---|
-| Claude Code | `claude/` | `.claude/skills/` |
-| GitHub Copilot (VS Code) | `github-copilot/` | `.github/skills/` |
+| `agents` | `~/.agents/skills/` | Claude Code, GitHub Copilot, Antigravity CLI |
+| `claude` | `~/.claude/skills/` | Claude Code |
+| `copilot` | `~/.copilot/skills/` | GitHub Copilot |
+| `agy` | `~/.gemini/config/skills/` | Antigravity CLI |
 
 ```bash
-mkdir -p .claude/skills && cp -r <helm-skills>/claude/. .claude/skills/
-# or
-mkdir -p .github/skills && cp -r <helm-skills>/github-copilot/. .github/skills/
+# Linux / macOS / WSL (preview first with --dry-run)
+./scripts/install.sh --target all --dry-run
+./scripts/install.sh --target all
+
+# Uninstall symlinks pointing to this repo
+./scripts/install.sh --target all --uninstall
 ```
 
-The `_shared/` directory must be copied along with the skills: they read the
-standard from it.
+```powershell
+# Windows PowerShell (uses directory junctions, no admin rights required)
+.\scripts\install.ps1 -Target all -DryRun
+.\scripts\install.ps1 -Target all
 
-Both directories have the same content. Only the way files in `_shared/` are
-referenced differs: a Claude Code variable on one side, a relative link on the
-other. `claude/` is the source: `github-copilot/` is regenerated with
-`scripts/sync-copilot.sh`.
+# Uninstall junctions pointing to this repo
+.\scripts\install.ps1 -Target all -Uninstall
+```
 
-## Requirements
+### Project-level installation
+
+Install into `<repo>/.agents/skills/` (recognized by Claude Code, GitHub
+Copilot, Antigravity CLI, and Gemini CLI):
+
+```bash
+./scripts/install.sh --project /path/to/your-repo
+```
+
+```powershell
+.\scripts\install.ps1 -Project C:\path\to\your-repo
+```
+
+The `_shared/` directory is linked alongside the skills so relative references
+(`../_shared/references/*.md`) resolve cleanly.
+
+## Helm Skills Collection
+
+The five `helm-chart-*` skills audit, fix, create, document, and test Helm
+charts against a single written standard, designed for charts deployed by
+Argo CD on OpenShift (operator CRDs as well as application charts).
+
+### Principles
+
+- **A single standard**, [standard.md](skills/_shared/references/standard.md):
+  numbered rules (`TPL-02`, `CRD-07`…). Every finding and every fix refers to it.
+- **No tracking files**: the skills only write files that belong to Helm, inside
+  the chart. The audit report stays in the conversation, work in progress lives
+  on a git branch, and exceptions go in the chart's `README.md` ("Accepted
+  deviations").
+- **A render diff for every fix**: `helm template` before and after, compared,
+  with a resource identity check (`yq`). A renamed or deleted resource stops
+  everything.
+
+| Class | Meaning | Who decides |
+|---|---|---|
+| A | Rendered output does not change | The assistant |
+| B | Rendered content changes, resource identity does not | The assistant, with diff shown, reviewed in PR |
+| C | Touches values keys or resource identity | You, explicitly |
+
+### Requirements (Helm skills)
 
 No skill installs anything: when a required tool is missing, the skill says so
-and stops; an optional one is simply skipped and reported. The same list is in
-the `compatibility` field of each `SKILL.md`.
+and stops; optional tools are skipped and reported.
 
 | Tool | Needed by | Required? |
 |---|---|---|
-| [`helm`](https://helm.sh/docs/intro/install/) | All skills | Yes |
-| `git`, and the chart in a git repository | `maintenance`, `development`, `testing`, `docs` | Yes |
-| bash | All skills | Yes |
+| [`helm`](https://helm.sh/docs/intro/install/) | All `helm-chart-*` skills | Yes |
+| `git` (chart in a git repo) | `maintenance`, `development`, `testing`, `docs` | Yes |
+| `bash` | All `helm-chart-*` skills | Yes |
 | [`yq`](https://github.com/mikefarah/yq) | `maintenance` (resource identity check) | Yes |
-| [`helm unittest`](https://github.com/helm-unittest/helm-unittest) plugin | `testing` | Yes |
-| | `review`, `maintenance`, `development` | Used when installed |
-| [`helm-docs`](https://github.com/norwoodj/helm-docs) | `docs` | Yes |
-| | `development` | Used when installed |
+| [`helm unittest`](https://github.com/helm-unittest/helm-unittest) | `testing` (`review`, `maintenance`, `development` when installed) | Yes for `testing` |
+| [`helm-docs`](https://github.com/norwoodj/helm-docs) | `docs` (`development` when installed) | Yes for `docs` |
 | [`dyff`](https://github.com/homeport/dyff) | `maintenance` (YAML-aware diff, falls back to `diff`) | Optional |
 | `pluto`, `kubeconform`, `trivy`, `kubescape`, `polaris` | `review` | Optional |
-| `oc` or `kubectl`, with access to a cluster | `review`, `development` (CRD schemas) | Optional |
+| `oc` or `kubectl` (with cluster access) | `review`, `development` (CRD schemas) | Optional |
 
-## Usage
+### Usage examples
 
-```
+```text
 /helm-chart-review charts/openshift-egressips
 /helm-chart-maintenance charts/openshift-egressips TPL-06 VAL-05
 /helm-chart-development trident-backend: declare one Trident NFS backend per cluster
 /helm-chart-testing charts/openshift-egressips
 ```
 
-Usual flow: a review, then maintenance on a dedicated branch, then a pull request
-whose description reuses the report offered at the end of the work.
+## Repository layout
 
-## Content
-
-```
+```text
 AGENTS.md                    contribution rules, read by assistants
 CLAUDE.md                    pointer to AGENTS.md for Claude Code
-scripts/sync-copilot.sh      regenerates github-copilot/ from claude/
+scripts/
+├── install.sh               symlink installer (Linux / macOS / WSL)
+├── install.ps1              junction installer (Windows PowerShell)
+├── validate.sh              structure, frontmatter & link check (Bash)
+└── validate.ps1             structure, frontmatter & link check (PowerShell)
 
-claude/  and  github-copilot/
+skills/
 ├── _shared/references/
-│   ├── standard.md          rules STR, VAL, TPL, CRD, REL
-│   ├── standard-pods.md     rules WKL, for charts that render pods
-│   ├── pod-security-context.md   security contexts, Kubernetes and OpenShift
+│   ├── standard.md          Helm rules STR, VAL, TPL, CRD, REL
+│   ├── standard-pods.md     Helm workload rules WKL
+│   ├── pod-security-context.md  security contexts, Kubernetes & OpenShift
+│   ├── openshift.md         OpenShift Route, NetworkPolicies, and cluster specifics
+│   ├── secrets-gitops.md    ExternalSecret, SealedSecret, and existingSecret patterns
+│   ├── gateway-api.md       Gateway API HTTPRoute patterns
 │   └── method.md            standing rules, language, git, scenarios, render diff
 ├── helm-chart-review/
 ├── helm-chart-maintenance/
 ├── helm-chart-development/
 ├── helm-chart-testing/
-└── helm-chart-docs/
+├── helm-chart-docs/
+├── k8s-manifest-generator/
+├── k8s-security-policies/
+└── gitops-workflow/
 ```
 
-To change a rule, edit the standard without renumbering the others. To change a
-way of working, edit `method.md` or the skill concerned. Contribution rules are in
-`AGENTS.md`.
+## Validation
 
-## Status
-
-Early version. The commands and file templates in the skills were exercised with
-Helm 4.2; the skills themselves have not yet been run on a fleet of real charts.
-The Copilot variant is untested.
+```bash
+./scripts/validate.sh
+# or on Windows PowerShell:
+.\scripts\validate.ps1
+```
 
 ## Limits
 
-- The assistant may skip a step or misclassify a finding. The guarantee rests on
-  the command outputs it pastes: read them.
-- The render diff is only as good as the values files it is given. A cluster
-  missing from the scenarios is not covered.
-
-## Origin
-
-The split into skills, the analysis tools, the pod rules and several
-templates are adapted from
-[foxj77/claude-code-skills](https://github.com/foxj77/claude-code-skills) (MIT
-license). The files concerned say so in an "Origin" section.
+- The assistant may skip a step or misclassify a finding. Always read the pasted
+  command outputs.
+- A render diff is only as good as the values files provided. A cluster missing
+  from the scenarios is not covered.
