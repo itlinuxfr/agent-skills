@@ -20,10 +20,11 @@ When in doubt between two classes, pick the more cautious one.
 ## Accepted deviations
 
 A rule may not apply to a chart for a good reason (name imposed by an operator,
-singleton chart…). That choice is written **in the chart**, in an "Accepted
-deviations" section of its `README.md` (or the equivalent title in the chart's
-language): the rule, what is done instead, and why. An accepted deviation is not
-a finding and is not reported again.
+singleton chart…). That constraint is documented **in plain language** in the
+chart's `README.md` (under "Bon à savoir" / "Good to know" or notes — do not
+add a dedicated "Accepted deviations" section or internal rule IDs to the
+README). A documented intentional constraint is not a finding and is not
+reported again.
 
 ## STR — Structure
 
@@ -34,7 +35,7 @@ a finding and is not reported again.
 | STR-03 | Dependencies pinned to an exact version, `Chart.lock` committed. | Reproducible rendering. | B |
 | STR-04 | One template file per resource type, named after the lowercase `kind`. | A resource is found without searching. | A |
 | STR-05 | Named templates live in `_helpers.tpl` and are prefixed with the chart name. | Template names are global across a chart and its subcharts. | A |
-| STR-06 | `README.md`: purpose of the chart, prerequisites (operator, version, expected CRDs), values table, accepted deviations. | A chart is unusable without its prerequisites; accepted deviations stop people from "fixing" them. | A |
+| STR-06 | `README.md`: purpose of the chart, prerequisites (operator, version, expected CRDs), values table, operational notes (immutable fields, deletion impact, intentional constraints). | A chart is unusable without its prerequisites and operational constraints. | A |
 | STR-07 | `.helmignore` present; no non-chart file in the package. | Clean package, no leak of local files. | A |
 
 ## VAL — Values

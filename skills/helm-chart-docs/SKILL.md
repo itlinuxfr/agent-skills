@@ -1,6 +1,6 @@
 ---
 name: helm-chart-docs
-description: Generates or updates the README of a Helm chart with helm-docs, keeping the chart's existing layout, wording and language. Use when asked to document a chart, to write, regenerate or update its README or its values table, to set up helm-docs on a chart, or to fix the documentation findings of a review (README content, undocumented values, accepted deviations).
+description: Generates or updates the README of a Helm chart with helm-docs, keeping the chart's existing layout, wording and language (defaults to French for new READMEs). Use when asked to document a chart, to write, regenerate or update its README or its values table, to set up helm-docs on a chart, or to fix the documentation findings of a review (README content, undocumented values).
 argument-hint: <chart path>
 compatibility: Requires helm-docs, helm, git and a bash shell.
 ---
@@ -94,22 +94,26 @@ egressIP:
 - Changing comments does not change the rendered chart: class A.
 
 **Required content (STR-06).** The template must contain, under the headings the
-chart already uses or the asset's:
+chart already uses or the asset's (translated to the chart's language — **French
+by default** for a new README, unless the user asks for another language):
 
 - the purpose of the chart;
 - prerequisites with versions: operator, expected CRDs, cluster labels;
 - the resources produced;
 - the values table;
-- accepted deviations, when there are any: rule, what is done instead, reason;
 - what to know before changing or deleting: immutable fields, effect of a
-  deletion.
+  deletion, and any intentional constraints (e.g. operator-imposed name,
+  singleton chart) written in plain language.
+
+Do **not** add an "Accepted deviations" / "Écarts acceptés" section or internal
+rule IDs to the generated README.
 
 Write only what is confirmed by the chart or by a source; ask for the rest.
 
 **After a review.** Take its documentation findings one by one: STR-06 (missing
 section), VAL-03 (undocumented key), VAL-04 (key read but not declared — declare
 it only if the user asks, that is a values change), and any class C decision the
-user has settled, which becomes an accepted deviation.
+user has settled, documented in plain language under the notes section.
 
 ## 6. Generate
 

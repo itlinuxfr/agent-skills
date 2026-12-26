@@ -22,7 +22,11 @@ Rules followed by every `helm-chart-*` skill. The substantive rules are in
 
 - Reply and write reports in the language the user writes in.
 - Anything written into the chart (README, changelog, comments, error messages,
-  commit messages) follows the language already used in that chart.
+  commit messages) follows the language already used in that chart or
+  repository.
+- For a new chart or a new README with no existing convention in the repository,
+  default to **French** unless the user specifies another language (e.g.
+  English).
 - Rule IDs, class letters and commands are never translated.
 
 ## No tracking files
@@ -35,7 +39,7 @@ belong to Helm (`Chart.yaml`, `values.yaml`, `values.schema.json`, `templates/`,
 |---|---|
 | Findings | The assistant's reply; on request, the pull request description |
 | Fixed findings | Git history: one commit per rule fixed |
-| Accepted deviations | The chart's `README.md` |
+| Intentional constraints (accepted deviations) | Plain-language notes in the chart's `README.md` (no dedicated "Accepted deviations" section or rule IDs) |
 | Renders used for comparison | A temporary directory, removed at the end of the step |
 
 A finding is identified by its rule and location (`TPL-06` in

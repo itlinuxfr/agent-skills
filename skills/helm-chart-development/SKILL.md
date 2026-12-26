@@ -50,8 +50,10 @@ Anything no source confirms does not go into a template: say so and ask.
 ## 4. Write the README first
 
 The `README.md` is the chart's specification: purpose, versioned prerequisites,
-resources produced, planned values table, accepted deviations (STR-06). Template
-in [references/templates.md](references/templates.md).
+resources produced, planned values table, operational notes and intentional
+constraints (STR-06). Template in [references/templates.md](references/templates.md)
+(adapt headings to the chart's language — French by default unless requested
+otherwise). Do not add an "Accepted deviations" / "Écarts acceptés" section.
 
 **Have it approved before writing any template.**
 
@@ -122,9 +124,9 @@ fail the render with an understandable message.
 
 ## 8. Self-review
 
-Go through every rule of the standard. Fix any finding now; what is an accepted
-deviation goes into the README. The goal is that a `helm-chart-review` run
-afterwards finds nothing.
+Go through every rule of the standard. Fix any finding now; document any
+intentional constraint in plain language under the README's notes section. The
+goal is that a `helm-chart-review` run afterwards finds nothing.
 
 ## 9. Wrap up
 

@@ -25,8 +25,9 @@ Read, in this order:
 (including `_helpers.tpl` and `NOTES.txt`), `README.md`, `CHANGELOG.md`, `tests/`,
 the subcharts in `charts/`. Conclude nothing before reading it all.
 
-Note the "Accepted deviations" section of the README: what is listed there is not
-a finding.
+Note any intentional constraints documented in the README (under "Bon à savoir"
+/ "Good to know", or a legacy "Accepted deviations" section if present): what is
+explicitly justified there is not a finding.
 
 If the chart renders pods (Deployment, StatefulSet, DaemonSet, Job, CronJob, Pod),
 also read [standard-pods.md](../_shared/references/standard-pods.md).

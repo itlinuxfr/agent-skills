@@ -177,15 +177,10 @@ the cluster once it is synced.>
 
 <A realistic values file, and the Argo CD Application that carries it.>
 
-## Accepted deviations
-
-| Rule | What is done | Reason |
-|---|---|---|
-| TPL-02 | Fixed name `default` | Imposed by the operator |
-
 ## Good to know
 
-<Immutable fields, effect of a deletion, operator-related pitfalls.>
+<Immutable fields, effect of a deletion, operator-related pitfalls, and
+intentional constraints such as an operator-imposed resource name.>
 ```
 
 ## .helmignore
